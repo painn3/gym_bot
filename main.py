@@ -2,7 +2,7 @@ import asyncio
 import os
 from aiogram import Bot, Dispatcher
 from aiogram.filters import CommandStart
-from aiogram.types import Message
+from aiogram.types import Message, KeyboardButton, ReplyKeyboardMarkup
 from dotenv import load_dotenv
 from workouts import show_day
 
@@ -14,7 +14,15 @@ dp = Dispatcher()
 
 @dp.message(CommandStart())
 async def start(message: Message) -> None:
-    await message.answer("Привет! Я твой gym-бот. Готов помогать с тренировками.")
+    kb = ReplyKeyboardMarkup(
+        keyboard=[
+            [KeyboardButton(text="day 1"), KeyboardButton(text="day 2"), KeyboardButton(text="day 3")],
+            [KeyboardButton(text="timers"), KeyboardButton(text="treadmill"), KeyboardButton(text="exercises")],
+            [KeyboardButton(text="settings")],
+        ],
+        resize_keyboard=True,
+    )
+    await message.answer("Привет! Я твой gym-бот. Готов помогать с тренировками.", reply_markup=kb)
 
 
 async def main() -> None:
