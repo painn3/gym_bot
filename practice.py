@@ -6,11 +6,11 @@ workouts = {
 
 def show_day(day_name):
     if day_name in workouts:
-        print(f"Workout for {day_name}:")
+        text = f"Workout for {day_name}:\n"
         for exercise in workouts[day_name]:
-            print(f"- {exercise}")
-        print()
+            text += f"- {exercise}\n"
+        return text
     else:
-        print(f"No workout found for {day_name}.")
+        return f"No workout found for {day_name}."
 
-show_day("day2")
+print(show_day("day2"))
