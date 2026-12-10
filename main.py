@@ -1,3 +1,4 @@
+from workouts import show_day
 import asyncio
 import os
 from aiogram import Bot, Dispatcher
