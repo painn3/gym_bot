@@ -13,4 +13,4 @@ def show_day(day_name):
     else:
         print(f"No workout found for {day_name}.")
 
-show_day("day7")
+show_day("day2")
