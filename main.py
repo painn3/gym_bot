@@ -84,6 +84,18 @@ async def my_timers(message: Message) -> None:
     timers = user_timers.get(message.from_user.id, [])
     await message.answer(timers_text(timers), reply_markup=timers_menu())
 
+class DeleteTimer(StatesGroup):
+    waiting_timer_number = State()
+ 
+@dp.message(F.text == "delete timer")
+async def delete_timer(message: Message, state: FSMContext) -> None:
+    timers = user_timers.get(message.from_user.id, [])
+    if not timers:
+        await message.answer("No timers yet.", reply_markup=timers_menu())
+        return
+    await message.answer(timers_text(timers) + "\nWhich number to cancel?", reply_markup=timers_menu())
+    await state.set_state(DeleteTimer.waiting_timer_number)
+
 
 async def main() -> None:
     if not token:
