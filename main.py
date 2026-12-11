@@ -34,6 +34,8 @@ def timers_menu():
         )
     return kb
 
+user_timers = {}
+
           
 @dp.message(CommandStart())
 async def start(message: Message) -> None:
@@ -60,6 +62,9 @@ async def add_timer(message: Message, state: FSMContext) -> None:
 
 @dp.message(AddTimer.waiting_seconds)
 async def got_timer(message: Message, state: FSMContext) -> None:
+    if not message.text.isdigit():
+        await message.answer("enter a number")
+        return
     await message.answer(f"Added timer for {message.text} seconds.", reply_markup=timers_menu())
     await state.clear()
 
