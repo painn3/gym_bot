@@ -11,18 +11,22 @@ token = os.getenv("BOT_TOKEN")
 
 dp = Dispatcher()
 
+def main_menu():
+    kb = ReplyKeyboardMarkup(
+            keyboard=[
+                [KeyboardButton(text="day 1"), KeyboardButton(text="day 2"), KeyboardButton(text="day 3")],
+                [KeyboardButton(text="timers"), KeyboardButton(text="treadmill"), KeyboardButton(text="exercises")],
+                [KeyboardButton(text="settings")],
+            ],
+            resize_keyboard=True,
+        )
+    return kb
+
 
 @dp.message(CommandStart())
 async def start(message: Message) -> None:
-    kb = ReplyKeyboardMarkup(
-        keyboard=[
-            [KeyboardButton(text="day 1"), KeyboardButton(text="day 2"), KeyboardButton(text="day 3")],
-            [KeyboardButton(text="timers"), KeyboardButton(text="treadmill"), KeyboardButton(text="exercises")],
-            [KeyboardButton(text="settings")],
-        ],
-        resize_keyboard=True,
-    )
-    await message.answer("Привет! Я твой gym-бот. Готов помогать с тренировками.", reply_markup=kb)
+    kb = main_menu()
+    await message.answer("Menu:", reply_markup=kb)
 
 
 async def main() -> None:
