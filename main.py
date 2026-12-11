@@ -27,7 +27,8 @@ def main_menu():
 def timers_menu():
     kb = ReplyKeyboardMarkup(
         keyboard=[
-            [KeyboardButton(text="add timer"), KeyboardButton(text="delete timer"), KeyboardButton(text="back")],
+            [KeyboardButton(text="add timer"), KeyboardButton(text="delete timer"), KeyboardButton(text="my timers")],
+            [KeyboardButton(text="back")],
         ],
         resize_keyboard=True,
         )
