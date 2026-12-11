@@ -3,6 +3,8 @@ import os
 from aiogram import Bot, Dispatcher, F
 from aiogram.filters import CommandStart
 from aiogram.types import Message, KeyboardButton, ReplyKeyboardMarkup
+from aiogram.fsm.state import State, StatesGroup
+from aiogram.fsm.context import FSMContext
 from dotenv import load_dotenv
 from workouts import show_day
 
@@ -46,6 +48,22 @@ async def timers(message: Message) -> None:
 async def back(message: Message) -> None:
     kb = main_menu()
     await message.answer("Menu:", reply_markup=kb)
+
+class AddTimer(StatesGroup):
+    waiting_seconds = State()
+
+@dp.message(F.text == "add timer")
+async def add_timer(message: Message, state: FSMContext) -> None:
+    await message.answer("Enter the number of seconds for the timer:")
+    await state.set_state(AddTimer.waiting_seconds)
+
+@dp.message(AddTimer.waiting_seconds)
+async def got_timer(message: Message, state: FSMContext) -> None:
+    await message.answer(f"Added timer for {message.text} seconds.", reply_markup=timers_menu())
+    await state.clear()
+
+
+
 
 
 async def main() -> None:
