@@ -65,11 +65,11 @@ async def got_timer(message: Message, state: FSMContext) -> None:
     if not message.text.isdigit():
         await message.answer("enter a number")
         return
+    if message.from_user.id not in user_timers:
+        user_timers[message.from_user.id] = []
+    user_timers[message.from_user.id].append(int(message.text))
     await message.answer(f"Added timer for {message.text} seconds.", reply_markup=timers_menu())
     await state.clear()
-
-
-
 
 
 async def main() -> None:
