@@ -24,6 +24,14 @@ def main_menu():
         )
     return kb
 
+def timers_text(timers):
+    if not timers:
+        return "No timers yet."
+    text = "Timers:\n"
+    for number, timer in enumerate(timers, start=1):
+        text += f"{number} - {timer}\n"
+    return text
+
 def timers_menu():
     kb = ReplyKeyboardMarkup(
         keyboard=[
@@ -70,6 +78,11 @@ async def got_timer(message: Message, state: FSMContext) -> None:
     user_timers[message.from_user.id].append(int(message.text))
     await message.answer(f"Added timer for {message.text} seconds.", reply_markup=timers_menu())
     await state.clear()
+
+@dp.message(F.text == "my timers")
+async def my_timers(message: Message) -> None:
+    timers = user_timers.get(message.from_user.id, [])
+    await message.answer(timers_text(timers), reply_markup=timers_menu())
 
 
 async def main() -> None:
