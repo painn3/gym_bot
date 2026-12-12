@@ -1,10 +1,9 @@
-def timers_text(timers):
-    if not timers:
-        return "No timers yet."
-    text = "Timers:\n"
-    for number, timer in enumerate(timers, start=1):
-        text += f"{number} - {timer}\n"
-    return text
+day_keys = {
+    "day 1": "day1",
+    "day 2": "day2",
+    "day 3": "day3"
+}
 
-print(timers_text([]))
-print(timers_text([10, 20, 30]))
+text = "day 1"
+key = day_keys[text]
+print(key)
