@@ -24,6 +24,16 @@ def main_menu():
         )
     return kb
 
+def day_menu(timers):
+    row = []
+    for timer in timers:
+        row.append(KeyboardButton(text=f"{timer} s"))
+    rows = []
+    if row:
+        rows.append(row)
+    rows.append([KeyboardButton(text="back")])
+    return ReplyKeyboardMarkup(keyboard=rows, resize_keyboard=True)
+
 def timers_text(timers):
     if not timers:
         return "No timers yet."
@@ -59,7 +69,8 @@ async def start(message: Message) -> None:
 @dp.message(F.text.in_({"day 1", "day 2", "day 3"}))
 async def show_workout(message: Message) -> None:
     key = day_keys[message.text]
-    await message.answer(show_day(key), reply_markup=main_menu())
+    timers = user_timers.get(message.from_user.id, [])
+    await message.answer(show_day(key), reply_markup=day_menu(timers))
 
 
 @dp.message(F.text == "timers")
