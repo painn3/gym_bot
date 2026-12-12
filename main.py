@@ -50,6 +50,11 @@ async def start(message: Message) -> None:
     kb = main_menu()
     await message.answer("Menu:", reply_markup=kb)
 
+@dp.message(F.text == "day 1")
+async def day1(message: Message) -> None:
+    await message.answer(show_day("day1"), reply_markup=main_menu())
+
+
 @dp.message(F.text == "timers")
 async def timers(message: Message) -> None:
     kb = timers_menu()
