@@ -44,15 +44,22 @@ def timers_menu():
 
 user_timers = {}
 
+day_keys = {
+    "day 1": "day1",
+    "day 2": "day2",
+    "day 3": "day3"
+}
+
           
 @dp.message(CommandStart())
 async def start(message: Message) -> None:
     kb = main_menu()
     await message.answer("Menu:", reply_markup=kb)
 
-@dp.message(F.text == "day 1")
-async def day1(message: Message) -> None:
-    await message.answer(show_day("day1"), reply_markup=main_menu())
+@dp.message(F.text.in_({"day 1", "day 2", "day 3"}))
+async def show_workout(message: Message) -> None:
+    key = day_keys[message.text]
+    await message.answer(show_day(key), reply_markup=main_menu())
 
 
 @dp.message(F.text == "timers")
