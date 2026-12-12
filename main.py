@@ -2,11 +2,11 @@ import asyncio
 import os
 from aiogram import Bot, Dispatcher, F
 from aiogram.filters import CommandStart
-from aiogram.types import Message, KeyboardButton, ReplyKeyboardMarkup
+from aiogram.types import Message, KeyboardButton, ReplyKeyboardMarkup, InlineKeyboardButton, InlineKeyboardMarkup
 from aiogram.fsm.state import State, StatesGroup
 from aiogram.fsm.context import FSMContext
 from dotenv import load_dotenv
-from workouts import show_day
+from workouts import show_day, workouts
 
 load_dotenv()
 token = os.getenv("BOT_TOKEN")
@@ -52,6 +52,13 @@ def timers_menu():
         )
     return kb
 
+def checklist_buttons(day_key, done):
+    rows = []
+    for number, item in enumerate(workouts[day_key]):
+        mark = "✅ " if number in done else ""
+        rows.append([InlineKeyboardButton(text=f"{mark}{item}", callback_data=f"got:{day_key}:{number}")])
+    return InlineKeyboardMarkup(inline_keyboard=rows)
+
 user_timers = {}
 
 day_keys = {
@@ -70,7 +77,8 @@ async def start(message: Message) -> None:
 async def show_workout(message: Message) -> None:
     key = day_keys[message.text]
     timers = user_timers.get(message.from_user.id, [])
-    await message.answer(show_day(key), reply_markup=day_menu(timers))
+    await message.answer(f"Workouts for {key}:", reply_markup=checklist_buttons(key, set()))
+    await message.answer("Timers:", reply_markup=day_menu(timers))
 
 @dp.message(F.text.endswith(" s"))
 async def set_timer(message: Message) -> None:
