@@ -2,7 +2,7 @@ import asyncio
 import os
 from aiogram import Bot, Dispatcher, F
 from aiogram.filters import CommandStart
-from aiogram.types import Message, KeyboardButton, ReplyKeyboardMarkup, InlineKeyboardButton, InlineKeyboardMarkup
+from aiogram.types import Message, KeyboardButton, ReplyKeyboardMarkup, InlineKeyboardButton, InlineKeyboardMarkup, CallbackQuery
 from aiogram.fsm.state import State, StatesGroup
 from aiogram.fsm.context import FSMContext
 from dotenv import load_dotenv
@@ -79,6 +79,10 @@ async def show_workout(message: Message) -> None:
     timers = user_timers.get(message.from_user.id, [])
     await message.answer(f"Workouts for {key}:", reply_markup=checklist_buttons(key, set()))
     await message.answer("Timers:", reply_markup=day_menu(timers))
+
+@dp.callback_query(F.data.startswith("got:"))
+async def button_pressed(callback: CallbackQuery) -> None:
+    await callback.answer("confirmed")
 
 @dp.message(F.text.endswith(" s"))
 async def set_timer(message: Message) -> None:
