@@ -96,6 +96,20 @@ async def delete_timer(message: Message, state: FSMContext) -> None:
     await message.answer(timers_text(timers) + "\nWhich number to cancel?", reply_markup=timers_menu())
     await state.set_state(DeleteTimer.waiting_timer_number)
 
+@dp.message(DeleteTimer.waiting_timer_number)
+async def got_timer_number(message: Message, state: FSMContext) -> None:
+    if not message.text.isdigit():
+        await message.answer("enter a number")
+        return
+    timers = user_timers.get(message.from_user.id, [])
+    timer_number = int(message.text)
+    if timer_number < 1 or timer_number > len(timers):
+        await message.answer("Invalid number.", reply_markup=timers_menu())
+        return
+    timers.pop(timer_number - 1)
+    await message.answer("Deleted", reply_markup=timers_menu())
+    await state.clear()
+
 
 async def main() -> None:
     if not token:
