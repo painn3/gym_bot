@@ -72,6 +72,12 @@ async def show_workout(message: Message) -> None:
     timers = user_timers.get(message.from_user.id, [])
     await message.answer(show_day(key), reply_markup=day_menu(timers))
 
+@dp.message(F.text.endswith(" s"))
+async def set_timer(message: Message) -> None:
+    seconds = int(message.text.split()[0])
+    await message.answer(f"Timer started for {seconds} seconds.")
+    await asyncio.sleep(seconds)
+    await message.answer("Time is up!")
 
 @dp.message(F.text == "timers")
 async def timers(message: Message) -> None:
