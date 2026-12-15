@@ -61,6 +61,8 @@ def checklist_buttons(day_key, done):
 
 user_timers = {}
 
+got_marks = {}
+
 day_keys = {
     "day 1": "day1",
     "day 2": "day2",
@@ -82,7 +84,22 @@ async def show_workout(message: Message) -> None:
 
 @dp.callback_query(F.data.startswith("got:"))
 async def button_pressed(callback: CallbackQuery) -> None:
-    await callback.answer("confirmed")
+    parts = callback.data.split(":")
+    day_key = parts[1]
+    number = int(parts[2])
+
+    key = f"{callback.from_user.id}:{day_key}"
+    if key not in got_marks:
+        got_marks[key] = set()
+
+    if number in got_marks[key]:
+        got_marks[key].discard(number)
+    else:
+        got_marks[key].add(number)
+
+    new_kb = checklist_buttons(day_key, got_marks[key])
+    await callback.message.edit_reply_markup(reply_markup=new_kb)
+    await callback.answer()
 
 @dp.message(F.text.endswith(" s"))
 async def set_timer(message: Message) -> None:
