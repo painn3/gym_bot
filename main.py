@@ -79,7 +79,9 @@ async def start(message: Message) -> None:
 async def show_workout(message: Message) -> None:
     key = day_keys[message.text]
     timers = user_timers.get(message.from_user.id, [])
-    await message.answer(f"Workouts for {key}:", reply_markup=checklist_buttons(key, set()))
+    marks_key = f"{message.from_user.id}:{key}"
+    marks = got_marks.get(marks_key, set())
+    await message.answer(f"Workouts for {key}:", reply_markup=checklist_buttons(key, marks))
     await message.answer("Timers:", reply_markup=day_menu(timers))
 
 @dp.callback_query(F.data.startswith("got:"))
