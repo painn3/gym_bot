@@ -59,6 +59,16 @@ def checklist_buttons(day_key, done):
         rows.append([InlineKeyboardButton(text=f"{mark}{item}", callback_data=f"got:{day_key}:{number}")])
     return InlineKeyboardMarkup(inline_keyboard=rows)
 
+def treadmill_menu():
+    kb = ReplyKeyboardMarkup(
+        keyboard=[
+            [KeyboardButton(text="add walk"), KeyboardButton(text="history")],
+            [KeyboardButton(text="back")],
+        ],
+        resize_keyboard=True,
+    )
+    return kb
+
 user_timers = {}
 
 got_marks = {}
@@ -169,6 +179,10 @@ async def got_timer_number(message: Message, state: FSMContext) -> None:
     timers.pop(timer_number - 1)
     await message.answer("Deleted", reply_markup=timers_menu())
     await state.clear()
+
+@dp.message(F.text == "treadmill")
+async def treadmills(message: Message) -> None:
+    await message.answer("Treadmills:", reply_markup=treadmill_menu())
 
 
 async def main() -> None:
